@@ -1,0 +1,178 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+
+\title[DLR equations for the hypersingular Riesz gas]{The DLR equations for the one-dimensional hypersingular Riesz gas}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+For the one-dimensional circular Riesz gas with exponent $s>1$, Boursier proved that the finite-volume laws converge to a unique stationary limit and asked whether the limit satisfies the Dobrushin--Lanford--Ruelle (DLR) equations. We prove that it does: the limit satisfies the Georgii--Nguyen--Zessin identity with Papangelou intensity $z\,e^{-2\beta W(x,\eta)}$, where $W(x,\eta)=\sum_{y\in\eta}|x-y|^{-s}$ and the activity is $z=(\E e^{-2\beta W(0,\eta)})^{-1}$, so it is a grand-canonical Gibbs state for the pair potential $|x|^{-s}$ at inverse temperature $2\beta$, and the canonical equations follow. We also give an explicit upper bound for $z$. The proof compares the gases with $N-1$ and $N$ particles through the log-concavity of $w\mapsto w^mZ(w)$, where $m=N-1$ and $Z(w)$ is the partition function of $m$ particles on a circle of length $m$ at inverse temperature $w$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Boursier studied the circular Riesz gas: $N$ particles on a circle of length $N$ with the periodized interaction $|x|^{-s}$, and proved, for every $s\in(0,1)\cup(1,\infty)$ and $\beta>0$, that the local laws converge to a unique translation-invariant point process on simple configurations~\cite[Theorem~3]{Bou22}; in version~4 of~\cite{Bou22} Boursier asked whether the limit satisfies the Dobrushin--Lanford--Ruelle (DLR) equations. For $0<s<1$ the DLR equations follow from the work of Dereudre and Vasseur~\cite{DV23} combined with~\cite[Theorem~3]{Bou22}, as recorded in version~5 of~\cite{Bou22}. We prove the Georgii--Nguyen--Zessin identity~\cite{NZ79}, from which the DLR equations follow. We treat the hypersingular range $s>1$, where the interaction is short-range and the field $W(x,\eta)=\sum_{y\in\eta}|x-y|^{-s}$ is finite.
+
+Let $t=2\beta$, so that the weight in~\cite{Bou22}, which counts ordered pairs, is $e^{-tH}$ with $H$ the sum over unordered pairs. Let $P$ denote Boursier's limit.
+
+\begin{theorem}\label{thm:main}
+Let $s>1$ and $\beta>0$. Then $W(0,\eta)<\infty$ $P$-almost surely, $z=(\E_Pe^{-tW(0,\eta)})^{-1}\in[1,\infty)$, and for every nonnegative measurable $f$,
+\begin{equation}\label{eq:gnz}
+ \E_P\sum_{x\in\eta}f(x,\eta-\delta_x)=z\int_{\mathbb R}\E_P\big[f(x,\eta)e^{-tW(x,\eta)}\big]\,dx .
+\end{equation}
+Consequently, for every bounded Borel set $\Lambda$, the conditional law of $\eta\cap\Lambda$ given the exterior configuration $\xi$ has density, with respect to $dy_1\cdots dy_k/k!$ on configurations of $k\ge0$ points, proportional to
+\begin{equation}\label{eq:dlr}
+ z^k\exp\Big[-t\Big(\sum_{i<j}|y_i-y_j|^{-s}+\sum_{i=1}^kW(y_i,\xi)\Big)\Big],
+\end{equation}
+every number of points in $\Lambda$ has positive conditional probability when $\Lambda$ has positive length, and conditioning on the number of points gives the canonical DLR equations. Moreover, for every $0<\epsilon<1/2$, with $p=1-2\epsilon$,
+\begin{equation}\label{eq:zbound}
+ 1\le z\le p^{-1}\exp\Big\{\frac{2t\epsilon^{1-s}}{(s-1)p}\Big\}.
+\end{equation}
+\end{theorem}
+
+For $s>1$ the potential is superstable and regular, and this case is described as well understood in the survey of Lewin~\cite[Section~2]{Lew22}. Tempered canonical Gibbs states are mixtures of grand-canonical ones~\cite{Geo76}. For grand-canonical ensembles with free or periodic boundary conditions Georgii proved a large-deviation principle for the empirical fields, and he proved that microcanonical ensembles, in which the particle density ranges over a non-degenerate interval, are asymptotically equivalent to grand-canonical Gibbs states~\cite[Theorems~2 and~4]{Geo94}; the ensemble with a fixed number of particles is only remarked there to be accessible by the same techniques. Huesmann and M\"uller proved a quantitative strict convexity of the free energy for this interaction along interpolations built from the gaps, hence a unique minimiser among stationary processes of unit intensity~\cite{HM25}. These results come close to Theorem~\ref{thm:main}: the route through~\cite{Geo76} needs $P$ to be a canonical Gibbs state that is ergodic, and the route through~\cite{Geo94,HM25} needs $P$ to minimise the free energy among stationary processes of unit intensity; neither property is stated in~\cite{Bou22}. The argument here is direct and does not use ergodicity: the identity comes with a deterministic activity $z=(\E_Pe^{-tW(0,\eta)})^{-1}$, as forced by unit intensity, and the proof gives a quantitative comparison of the gases with $N-1$ and $N$ particles (Proposition~\ref{prop:delete}) and the explicit bound~\eqref{eq:zbound}.
+
+\section{Removing one particle}\label{sec:delete}
+
+For $L>0$ let $V_L(x)=\sum_{j\in\mathbb Z}|x+jL|^{-s}$, and let $P_{m,L,t}$ be the law of $m$ unlabelled particles on the circle of length $L$ with density proportional to $e^{-tH}$, $H=\sum_{i<j}V_L(x_i-x_j)$, and $Z_{m,L,t}$ its normalizing integral against $dx^m/m!$. For $s>1$ the renormalising constant in Boursier's periodized kernel $g_s$ vanishes and $N^{-s}g_s(x)=V_N(Nx)$, so Boursier's law is $P_{N,N,t}$, and $P_{N,N,t}\to P$ locally~\cite[Theorem~3]{Bou22}. Here and below, convergence locally means weak convergence of the laws of $\eta\cap[-R,R]$, in the vague topology, for every $R$; the mode of convergence in~\cite[Theorem~3]{Bou22} implies it, and dilations by factors tending to $1$ preserve it by the continuous mapping theorem.
+
+\begin{proposition}\label{prop:delete}
+$P_{N-1,N,t}\to P$ locally as $N\to\infty$. More precisely, with $m=N-1$, the image of $P_{m,N,t}$ under the dilation by $m/N$ is $P_{m,m,u}$ with $u=t(m/N)^s$, and $\|P_{m,m,u}-P_{m,m,t}\|_{TV}\le s/\sqrt{2(N-1)}$.
+\end{proposition}
+
+\begin{proof}
+The dilation statement is the homogeneity $V_{\lambda L}(\lambda x)=\lambda^{-s}V_L(x)$. On the ordered chamber $0<x_1<\dots<x_m<m$, $H$ is convex, since each difference keeps its sign relative to every period and $r\mapsto|r|^{-s}$ is convex on $(0,\infty)$; extend $H$ by $+\infty$ outside. Let $Z(w)=\int e^{-wH}$ over the chamber. The substitution $y=wx$ gives $w^mZ(w)=\int e^{-wH(y/w)}\,dy$, and $(y,w)\mapsto wH(y/w)$ is convex (the perspective of $H$), so $e^{-wH(y/w)}$, extended by $0$ for $w\le0$, is log-concave on $\mathbb R^{m+1}$, and by Pr\'ekopa's theorem on marginals of log-concave functions~\cite[Theorem~6]{Pre73} $w\mapsto w^mZ(w)$ is log-concave. Hence the Hellinger affinity of the laws at inverse temperatures $t$ and $u$ satisfies
+\[
+ \frac{Z((t+u)/2)}{\sqrt{Z(t)Z(u)}}\ge\Big(\frac{2\sqrt{tu}}{t+u}\Big)^m .
+\]
+The total variation distance is at most $\sqrt{1-A^2}$, where $A$ is the affinity. With $r=u/t=(1-1/N)^s$ and $a=2\sqrt r/(1+r)$ we have $1-a\le(1-\sqrt r)^2$ and, since $1-(1-x)^\alpha\le\alpha x/(1-x)$ for $\alpha>0$ and $0<x<1$, $1-\sqrt r\le s/(2(N-1))$, so $1-a^{2m}\le2m(1-a)\le s^2/(2(N-1))$, and the distance is at most $s/\sqrt{2(N-1)}$. Since $P_{m,m,t}\to P$ by~\cite[Theorem~3]{Bou22}, also $P_{m,m,u}\to P$, and undoing the dilation, which tends to the identity on bounded windows, gives $P_{N-1,N,t}\to P$.
+\end{proof}
+
+\section{The insertion identity}
+
+\begin{proof}[Proof of~\eqref{eq:gnz}]
+Integrating in one distinguished coordinate gives, for nonnegative $f$ and $N$ points $\eta$ on the circle $\mathbb T_N$ of length $N$,
+\begin{equation}\label{eq:finite}
+ \E_{N,N,t}\sum_{x\in\eta}f(x,\eta-\delta_x)=z_N\int_{\mathbb T_N}\E_{N-1,N,t}\big[f(x,\eta)e^{-tW_N(x,\eta)}\big]\,dx,
+\end{equation}
+where $W_N(x,\eta)=\sum_{y\in\eta}V_N(x-y)$ and $z_N=Z_{N-1,N,t}/Z_{N,N,t}$. Testing on a unit interval in $x$ and using rotation invariance gives $z_N^{-1}=\E_{N-1,N,t}e^{-tW_N(0,\eta)}$.
+
+We pass to the limit in $\E_{N-1,N,t}e^{-tW_N(0,\eta)}$. The intensity of the periodized $(N-1)$-point configuration is $(N-1)/N\le1$, so the expected contribution to $W_N(0,\cdot)$ of points at distance greater than $R$ is at most $2R^{1-s}/(s-1)$, and the same holds under $P$, whose intensity is at most $1$ by Fatou's lemma; removing this far contribution changes $e^{-tW}$ by at most $t$ times that amount. A point within distance $\epsilon$ of $0$ has probability at most $2\epsilon$, both at finite $N$ and under $P$, and $e^{-tW}\in[0,1]$. Between the two cutoffs the field is a continuous local functional off configurations with a point at distance exactly $\epsilon$ or $R$, which have probability zero. By Proposition~\ref{prop:delete}, letting $N\to\infty$ and then $\epsilon\to0$, $R\to\infty$, we get $z_N\to z$. In particular $W(0,\eta)<\infty$ $P$-a.s., since a fixed point is a.s.\ not in the configuration and the far tail is integrable, and $z\ge1$ since $W\ge0$.
+
+Next, $P$ has unit intensity. For a bounded interval $I$, applying~\eqref{eq:finite} with $f(x,\xi)=1_I(x)\sum_{y\in\xi}1_I(y)$ and dropping the factor $e^{-tW_N}\le1$ gives $\E_{N,N,t}[N_I(N_I-1)]\le z_N|I|^2$. Since $z_N\to z<\infty$, $\sup_N\E_{N,N,t}N_I^2<\infty$, so $N_I$ is uniformly integrable along the sequence and $\E_PN_I=|I|$. For bounded continuous local $f$ with compact support in $x$, the left side of~\eqref{eq:finite} converges by local convergence of $P_{N,N,t}$: the sum is continuous at simple configurations, which carry $P$, and it is uniformly integrable by the second-moment bound just proved. The right side converges by the same truncations and dominated convergence in $x$. A monotone class argument extends~\eqref{eq:gnz} to all nonnegative measurable $f$.
+\end{proof}
+
+\section{The conditional laws and the bound on $z$}
+
+\begin{proof}[Proof of the rest of Theorem~\ref{thm:main}]
+Iterating~\eqref{eq:gnz} $k$ times with the inserted points in $\Lambda$, and requiring the remaining configuration to have no point in $\Lambda$, gives for nonnegative measurable $F$
+\[
+ \E\big[1_{\{N_\Lambda=k\}}F(\eta)\big]=\frac{z^k}{k!}\,\E\Big[1_{\{N_\Lambda=0\}}\int_{\Lambda^k}F\Big(\eta+\sum_i\delta_{y_i}\Big)e^{-t(\sum_{i<j}|y_i-y_j|^{-s}+\sum_iW(y_i,\eta))}\,d\mathbf y\Big],
+\]
+each inserted pair contributing its interaction once. Summing over $k$, the normalizing sum lies between $1$ and $e^{z|\Lambda|}$, so the law of the exterior has a density with respect to its restriction to $\{N_\Lambda=0\}$, and disintegration gives~\eqref{eq:dlr}. Every $k$ has positive conditional probability because, for $P$-almost every $\xi$, the exponent in~\eqref{eq:dlr} is finite for almost every $(y_1,\dots,y_k)\in\Lambda^k$: the points of $\xi$ within distance $R$ of $0$ are finitely many, and for $R$ at least twice the radius of $\Lambda$ we have $|x-y|\ge|x|/2$ when $|x|>R$, while $\E_P\sum_{|x|>R}|x|^{-s}<\infty$ by Campbell's formula.
+
+For~\eqref{eq:zbound}, the event $A$ that no point lies within $\epsilon$ of $0$ has probability at least $p$. On $A$, $W(0,\eta)$ is at most the sum over points at distance at least $\epsilon$, whose expectation is at most $2\epsilon^{1-s}/(s-1)$ by Campbell's formula at unit intensity. By Jensen's inequality on $A$,
+\[
+ \E e^{-tW(0,\eta)}\ge\Pb(A)\exp\big(-t\,\E[W(0,\eta)\mid A]\big)\ge p\exp\Big(-\frac{2t\epsilon^{1-s}}{(s-1)p}\Big). \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+For $s=2$ the periodized potential is $(\pi/L)^2\csc^2(\pi x/L)$. Direct summation of both sides of~\eqref{eq:finite} on finite grids, with $2$ to $4$ particles and two temperatures, gives a largest relative error of $3.0\times10^{-14}$. Since~\eqref{eq:finite} holds exactly on any grid, this checks only its bookkeeping: unordered pairs, the normalization against $dx^m/m!$, and the definition of $z_N$. Four two-particle Hellinger affinities exceed the lower bound in the proof of Proposition~\ref{prop:delete}.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The program for the remark in the last section and its output are in the repository
+\begin{center}\url{https://github.com/yspennstate/hypersingular-riesz-gas-dlr-equations}\end{center}
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, its proof and the program of the remark were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The thermodynamic limit and the question are due to Boursier~\cite{Bou22}, the general relation between canonical and grand-canonical Gibbs states and the equivalence of ensembles to Georgii~\cite{Geo76,Geo94}, the convexity of the free energy to Huesmann and M\"uller~\cite{HM25}, and the Georgii--Nguyen--Zessin identity to Nguyen and Zessin~\cite{NZ79}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Bou22}
+J.~Boursier,
+\emph{Decay of correlations and thermodynamic limit for the circular Riesz gas},
+preprint, 2022, arXiv:2209.00396 (version~4, 2023; version~5, 2026).
+
+\bibitem{DV23}
+D.~Dereudre and T.~Vasseur,
+\emph{Number-rigidity and $\beta$-circular Riesz gas},
+Ann.\ Probab.\ \textbf{51} (2023), 1025--1065. \url{https://doi.org/10.1214/22-AOP1606}
+
+\bibitem{Geo76}
+H.-O.~Georgii,
+\emph{Canonical and grand canonical Gibbs states for continuum systems},
+Comm.\ Math.\ Phys.\ \textbf{48} (1976), 31--51. \url{https://doi.org/10.1007/BF01609410}
+
+\bibitem{Geo94}
+H.-O.~Georgii,
+\emph{Large deviations and the equivalence of ensembles for Gibbsian particle systems with superstable interaction},
+Probab.\ Theory Related Fields \textbf{99} (1994), 171--195. \url{https://doi.org/10.1007/BF01199021}
+
+\bibitem{HM25}
+M.~Huesmann and B.~M\"uller,
+\emph{Gap metrics for stationary point processes and quantitative convexity of the free energy},
+preprint, 2025, arXiv:2509.08659.
+
+\bibitem{Lew22}
+M.~Lewin,
+\emph{Coulomb and Riesz gases: the known and the unknown},
+J.\ Math.\ Phys.\ \textbf{63} (2022), no.~6, 061101. \url{https://doi.org/10.1063/5.0086835}
+
+\bibitem{NZ79}
+X.~X.~Nguyen and H.~Zessin,
+\emph{Integral and differential characterizations of the Gibbs process},
+Math.\ Nachr.\ \textbf{88} (1979), 105--115. \url{https://doi.org/10.1002/mana.19790880109}
+
+\bibitem{Pre73}
+A.~Pr\'ekopa,
+\emph{On logarithmic concave measures and functions},
+Acta Sci.\ Math.\ (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

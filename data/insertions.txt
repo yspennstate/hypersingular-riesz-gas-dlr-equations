@@ -1,0 +1,10 @@
+size=2 bins=64 t=0.03 insertion relative error=4.77e-15, activity times mean insertion=1
+size=2 bins=64 t=0.4 insertion relative error=5.55e-15, activity times mean insertion=1
+size=3 bins=40 t=0.03 insertion relative error=3.11e-15, activity times mean insertion=1
+size=3 bins=40 t=0.4 insertion relative error=2.66e-15, activity times mean insertion=1
+size=4 bins=28 t=0.03 insertion relative error=3.03e-14, activity times mean insertion=1
+size=4 bins=28 t=0.4 insertion relative error=1.47e-14, activity times mean insertion=1
+two-body affinity t=1, u=0.25: 0.943556335, analytic lower bound=0.640000000
+two-body affinity t=1, u=0.6: 0.990454822, analytic lower bound=0.937500000
+two-body affinity t=1, u=1.2: 0.998639645, analytic lower bound=0.991735537
+two-body affinity t=1, u=2.5: 0.964080843, analytic lower bound=0.816326531
