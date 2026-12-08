@@ -50,7 +50,7 @@ every number of points in $\Lambda$ has positive conditional probability when $\
 \end{equation}
 \end{theorem}
 
-For $s>1$ the potential is superstable and regular, and this case is described as well understood in the survey of Lewin~\cite[Section~2]{Lew22}. Tempered canonical Gibbs states are mixtures of grand-canonical ones~\cite{Geo76}. For grand-canonical ensembles with free or periodic boundary conditions Georgii proved a large-deviation principle for the empirical fields, and he proved that microcanonical ensembles, in which the particle density ranges over a non-degenerate interval, are asymptotically equivalent to grand-canonical Gibbs states~\cite[Theorems~2 and~4]{Geo94}; the ensemble with a fixed number of particles is only remarked there to be accessible by the same techniques. Huesmann and M\"uller proved a quantitative strict convexity of the free energy for this interaction along interpolations built from the gaps, hence a unique minimiser among stationary processes of unit intensity~\cite{HM25}. These results come close to Theorem~\ref{thm:main}: the route through~\cite{Geo76} needs $P$ to be a canonical Gibbs state that is ergodic, and the route through~\cite{Geo94,HM25} needs $P$ to minimise the free energy among stationary processes of unit intensity; neither property is stated in~\cite{Bou22}. The argument here is direct and does not use ergodicity: the identity comes with a deterministic activity $z=(\E_Pe^{-tW(0,\eta)})^{-1}$, as forced by unit intensity, and the proof gives a quantitative comparison of the gases with $N-1$ and $N$ particles (Proposition~\ref{prop:delete}) and the explicit bound~\eqref{eq:zbound}.
+For $s>1$ the potential is superstable and regular, and this case is described as well understood in the survey of Lewin~\cite[Section~2]{Lew22}. Tempered canonical Gibbs states are mixtures of grand-canonical ones~\cite{Geo76}. For grand-canonical ensembles with free or periodic boundary conditions Georgii proved a large-deviation principle for the empirical fields, and he proved that microcanonical ensembles, in which the particle density ranges over a non-degenerate interval, are asymptotically equivalent to grand-canonical Gibbs states~\cite[Theorems~2 and~4]{Geo94}; the ensemble with a fixed number of particles is only remarked there to be accessible by the same techniques. Huesmann and M\"uller proved a quantitative strict convexity of the free energy for this interaction along interpolations built from the gaps, hence a unique minimiser among stationary processes of unit intensity~\cite{HM25}. For the grand-canonical gas at fixed activity the Gibbs state is unique~\cite{Shm26r}; that theorem concerns grand-canonical states and does not by itself show that the canonical limit of~\cite{Bou22} satisfies the DLR equations, which is what is proved here. These results come close to Theorem~\ref{thm:main}: the route through~\cite{Geo76} needs $P$ to be a canonical Gibbs state that is ergodic, and the route through~\cite{Geo94,HM25} needs $P$ to minimise the free energy among stationary processes of unit intensity; neither property is stated in~\cite{Bou22}. The argument here is direct and does not use ergodicity: the identity comes with a deterministic activity $z=(\E_Pe^{-tW(0,\eta)})^{-1}$, as forced by unit intensity, and the proof gives a quantitative comparison of the gases with $N-1$ and $N$ particles (Proposition~\ref{prop:delete}) and the explicit bound~\eqref{eq:zbound}.
 
 \section{Removing one particle}\label{sec:delete}
 
@@ -100,6 +100,13 @@ For~\eqref{eq:zbound}, the event $A$ that no point lies within $\epsilon$ of $0$
 \begin{remark}
 For $s=2$ the periodized potential is $(\pi/L)^2\csc^2(\pi x/L)$. Direct summation of both sides of~\eqref{eq:finite} on finite grids, with $2$ to $4$ particles and two temperatures, gives a largest relative error of $3.0\times10^{-14}$. Since~\eqref{eq:finite} holds exactly on any grid, this checks only its bookkeeping: unordered pairs, the normalization against $dx^m/m!$, and the definition of $z_N$. Four two-particle Hellinger affinities exceed the lower bound in the proof of Proposition~\ref{prop:delete}.
 \end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Let $\psi(t)=\lim_N N^{-1}\log Z_{N,N,t}$, which exists by~\cite[Section~IV.C]{Lew22}. Is $\log z=1-\psi(t)-st\,\psi'(t)$ for every $t>0$, and is $\log z=(1+s)\zeta(s)\,t+\tfrac12\log t+O(1)$ as $t\to\infty$? Writing $z_N=(N/(N-1))^{N-1}Z_{N-1,N-1,u}/Z_{N,N,t}$ with the dilation of Proposition~\ref{prop:delete} gives the identity at every $t$ where the convex function $\psi$ is differentiable, so what is missing is differentiability of $\psi$ at every $t$. The asymptotics are what the harmonic approximation predicts, while~\eqref{eq:zbound} gives only $\log z=O(t)$.
+\item Do the Georgii--Nguyen--Zessin identity and the DLR equations hold for a limit of the circular gas at $s=1$? Both inputs fail there. The convergence of the local laws~\cite[Theorem~3]{Bou22} is stated for $s\in(0,1)\cup(1,\infty)$, and at unit intensity the field $W(x,\eta)=\sum_{y\in\eta}|x-y|^{-1}$ diverges logarithmically, so the Papangelou intensity itself needs a renormalization.
+\item In dimension $d\ge2$ and for $s>d$, do the local limits of the canonical periodic ensembles satisfy the grand-canonical DLR equations with one activity? The identity~\eqref{eq:finite} and the passage to the limit in Section~3 do not use $d=1$. Proposition~\ref{prop:delete} does: it relies on the convexity of $H$ on the ordered chamber, which has no analogue in $d\ge2$, where the gases with $N-1$ and $N$ particles must be compared in another way.
+\end{enumerate}
 
 \section*{Acknowledgments and funding}
 
@@ -162,6 +169,8 @@ Math.\ Nachr.\ \textbf{88} (1979), 105--115. \url{https://doi.org/10.1002/mana.1
 A.~Pr\'ekopa,
 \emph{On logarithmic concave measures and functions},
 Acta Sci.\ Math.\ (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Shm26r} Y.~Shmalo, \emph{Uniqueness of the Gibbs state of the one-dimensional Riesz gas at fixed activity}, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24947259}.
 
 \bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
 \url{https://github.com/yspennstate/brain-framework-public}.
